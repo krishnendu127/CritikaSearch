@@ -1,6 +1,6 @@
 package SearchEngine;
 
-import Indexer.IndexerOrchestrator;
+import Indexer.IndexerPipeline;
 import Model.Document;
 import Storage.DocumentStore;
 
@@ -8,15 +8,15 @@ import java.util.HashSet;
 
 public class Engine {
     DocumentStore documentStore = new DocumentStore();
-    IndexerOrchestrator indexerOrchestrator = new IndexerOrchestrator();
+    IndexerPipeline indexerPipeline = new IndexerPipeline();
 
     public void saveDocument(Document document) {
         documentStore.saveDocument(document);
-        indexerOrchestrator.runIndexer(document);
+        indexerPipeline.runIndexer(document);
     }
 
     public void runSearch(String queryTerm) {
-        HashSet<Integer> docIds = indexerOrchestrator.runSearch(queryTerm);
+        HashSet<Integer> docIds = indexerPipeline.runSearch(queryTerm);
         if(docIds != null){
             for(Integer docId : docIds){
                 System.out.println(docId);

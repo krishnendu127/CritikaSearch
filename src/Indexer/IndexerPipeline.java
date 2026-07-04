@@ -6,7 +6,7 @@ import Tokenizer.TokenizerPipeline;
 import java.util.HashSet;
 import java.util.List;
 
-public class IndexerOrchestrator {
+public class IndexerPipeline {
     TokenizerPipeline tokenizerPipeline = new TokenizerPipeline();
     InvertedIndexer invertedIndexer = new InvertedIndexer();
 
