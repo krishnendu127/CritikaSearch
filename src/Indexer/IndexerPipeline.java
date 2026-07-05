@@ -18,9 +18,6 @@ public class IndexerPipeline {
     }
 
     public HashSet<Integer> runSearch(String queryTerm) {
-        if(invertedIndexer.indexMap.containsKey(queryTerm)) {
-            return invertedIndexer.indexMap.get(queryTerm);
-        }
-        return null;
+        return invertedIndexer.fetchDocumentIds(queryTerm);
     }
 }
